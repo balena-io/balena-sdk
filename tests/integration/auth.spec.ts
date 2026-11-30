@@ -1,6 +1,6 @@
 import { expect } from 'chai';
 import { assertExists, expectError, timeSuite } from '../util';
-import { authenticator } from 'otplib';
+import { generateSync } from 'otplib';
 
 import {
 	balena,
@@ -544,7 +544,7 @@ describe('SDK authentication', function () {
 				if (credentials.twoFactor == null) {
 					throw new Error('Missing TEST_2FA credentials');
 				}
-				const code = authenticator.generate(credentials.twoFactor.secret);
+				const code = generateSync({ secret: credentials.twoFactor.secret });
 				await balena.auth.twoFactor.challenge(code);
 				expect(await balena.auth.twoFactor.isPassed()).to.be.true;
 			});
