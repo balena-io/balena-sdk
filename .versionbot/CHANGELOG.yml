@@ -1,4 +1,29 @@
 - commits:
+    - subject: "organization.create: Add docs for the
+        accepted_current__service_agreement parameter"
+      hash: 30cfb362cd79b53faf8f48bf6d3ddc57fae6e780
+      body: ""
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Thodoris Greasidis
+      nested: []
+    - subject: Add typings for the service_agreement resource
+      hash: e7938cab3978cd273a4ca2a4729fe45ca881b835
+      body: ""
+      footer:
+        Depends-on: https://github.com/balena-io/balena-api/pull/6914
+        depends-on: https://github.com/balena-io/balena-api/pull/6914
+        Change-type: minor
+        change-type: minor
+        See: https://balena.fibery.io/Work/Project/2931
+        see: https://balena.fibery.io/Work/Project/2931
+      author: Thodoris Greasidis
+      nested: []
+  version: 23.3.0
+  title: ""
+  date: 2026-11-30T13:40:55.011Z
+- commits:
     - subject: Update dependency chai to v6
       hash: e971fcb10a87fe8ad3b94f4f22f6400e2097ce34
       body: |
