@@ -1,4 +1,17 @@
 - commits:
+    - subject: Update dependency mocha to v12
+      hash: 605e7ac1473df94209cf7794b31a308a35d76015
+      body: |
+        Update mocha from 11.7.6 to 12.0.3
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 23.3.1
+  title: ""
+  date: 2026-11-30T16:19:43.092Z
+- commits:
     - subject: "organization.create: Add docs for the
         accepted_current__service_agreement parameter"
       hash: 30cfb362cd79b53faf8f48bf6d3ddc57fae6e780
