@@ -1,4 +1,26 @@
 - commits:
+    - subject: Address breaking changes
+      hash: d269b710b272da05da6f50bd77f87cd486b8ff35
+      body: |
+        See: https://otplib.yeojz.dev/guide/v12-adapter.html
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: Matthew Yarmolinsky
+      nested: []
+    - subject: Update dependency otplib to v13
+      hash: 5843586364046b99ad15e484998372b252934c28
+      body: |
+        Update otplib from 12.0.1 to 13.6.0
+      footer:
+        Change-type: patch
+        change-type: patch
+      author: balena-renovate[bot]
+      nested: []
+  version: 23.3.2
+  title: ""
+  date: 2026-11-30T18:06:35.389Z
+- commits:
     - subject: Update dependency mocha to v12
       hash: 605e7ac1473df94209cf7794b31a308a35d76015
       body: |
