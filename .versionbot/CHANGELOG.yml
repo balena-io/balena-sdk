@@ -1,4 +1,24 @@
 - commits:
+    - subject: Add OS profile models
+      hash: e07b6c102bddb6341567f5c6b2280b9466c2544e
+      body: ""
+      footer:
+        Change-type: minor
+        change-type: minor
+      author: Otavio Jacobi
+      nested: []
+    - subject: Update v7 model
+      hash: d3cbaee5261cc20c6ca9fa971ebe5b5bb336705b
+      body: ""
+      footer:
+        Change-type: minor
+        change-type: minor
+      author: Otavio Jacobi
+      nested: []
+  version: 23.4.0
+  title: ""
+  date: 2026-12-10T16:01:04.925Z
+- commits:
     - subject: Address breaking changes
       hash: d269b710b272da05da6f50bd77f87cd486b8ff35
       body: |
