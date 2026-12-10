@@ -145,6 +145,12 @@ const getDeviceModel = function (
 		).getOsUpdateHelper;
 		return _getOsUpdateHelper($deviceUrlsBase, request);
 	});
+
+	const profileModel = (
+		require('./device-profile') as typeof import('./device-profile')
+	).default(deps, (...args: Parameters<typeof exports.get>) =>
+		exports.get(...args),
+	);
 	/* eslint-enable @typescript-eslint/no-require-imports */
 
 	const tagsModel = buildDependentResource(
@@ -3327,6 +3333,12 @@ const getDeviceModel = function (
 				})) as OptionsToResponse<DeviceHistory['Read'], T, undefined>;
 			},
 		},
+
+		/**
+		 * @namespace balena.models.device.profile
+		 * @memberof balena.models.device
+		 */
+		profile: profileModel,
 	};
 
 	return exports;

@@ -2612,6 +2612,147 @@ balena.models.device.history.getAllByDevice(
 
 * * *
 
+## profile
+<code>balena.models.device.profile</code> : <code>object</code>
+
+**Kind**: static namespace of [<code>device</code>](#balena.models.device)  
+
+* * *
+
+### activate
+<code>balena.models.device.profile.activate(uuidOrId, profileName)</code> ⇒ <code>Promise</code>
+
+This method creates or updates the override of the profile on the OS
+application the device is operated by, regardless of the application setting.
+
+**Kind**: static method of [<code>profile</code>](#balena.models.device.profile)  
+**Summary**: Force enable a profile for a device  
+**Access**: public  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>uuidOrId</td><td><code>String</code> | <code>Number</code></td><td><p>device uuid (string) or id (number)</p>
+</td>
+    </tr><tr>
+    <td>profileName</td><td><code>String</code></td><td><p>profile name</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+**Example**  
+```js
+balena.models.device.profile.activate('7cf02a6', 'myprofile');
+```
+
+* * *
+
+### deactivate
+<code>balena.models.device.profile.deactivate(uuidOrId, profileName)</code> ⇒ <code>Promise</code>
+
+This method creates or updates the override of the profile on the OS
+application the device is operated by, regardless of the application setting.
+
+**Kind**: static method of [<code>profile</code>](#balena.models.device.profile)  
+**Summary**: Force disable a profile for a device  
+**Access**: public  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>uuidOrId</td><td><code>String</code> | <code>Number</code></td><td><p>device uuid (string) or id (number)</p>
+</td>
+    </tr><tr>
+    <td>profileName</td><td><code>String</code></td><td><p>profile name</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+**Example**  
+```js
+balena.models.device.profile.deactivate('7cf02a6', 'myprofile');
+```
+
+* * *
+
+### getAllByDevice
+<code>balena.models.device.profile.getAllByDevice(uuidOrId, [options])</code> ⇒ <code>Promise</code>
+
+**Kind**: static method of [<code>profile</code>](#balena.models.device.profile)  
+**Summary**: Get the profile overrides of a device  
+**Access**: public  
+**Fulfil**: <code>Object[]</code> - device profile overrides  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Default</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>uuidOrId</td><td><code>String</code> | <code>Number</code></td><td></td><td><p>device uuid (string) or id (number)</p>
+</td>
+    </tr><tr>
+    <td>[options]</td><td><code>Object</code></td><td><code>{}</code></td><td><p>extra pine options to use</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+**Example**  
+```js
+balena.models.device.profile.getAllByDevice('7cf02a6').then(function(overrides) {
+	console.log(overrides);
+});
+```
+**Example**  
+```js
+balena.models.device.profile.getAllByDevice(123).then(function(overrides) {
+	console.log(overrides);
+});
+```
+
+* * *
+
+### removeOverride
+<code>balena.models.device.profile.removeOverride(uuidOrId, profileName)</code> ⇒ <code>Promise</code>
+
+This method removes the override of the profile on the OS application the
+device is operated by, so that the device follows the application setting.
+
+**Kind**: static method of [<code>profile</code>](#balena.models.device.profile)  
+**Summary**: Remove the override of a profile from a device  
+**Access**: public  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>uuidOrId</td><td><code>String</code> | <code>Number</code></td><td><p>device uuid (string) or id (number)</p>
+</td>
+    </tr><tr>
+    <td>profileName</td><td><code>String</code></td><td><p>profile name</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+**Example**  
+```js
+balena.models.device.profile.removeOverride('7cf02a6', 'myprofile');
+```
+
+* * *
+
 ## serviceVar
 <code>balena.models.device.serviceVar</code> : <code>object</code>
 

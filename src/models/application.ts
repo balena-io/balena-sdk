@@ -64,6 +64,12 @@ const getApplicationModel = function (
 		exports.get(...args),
 	);
 
+	const profileModel = (
+		require('./application-profile') as typeof import('./application-profile')
+	).default(deps, (...args: Parameters<typeof exports.get>) =>
+		exports.get(...args),
+	);
+
 	const { buildDependentResource } =
 		require('../util/dependent-resource') as typeof import('../util/dependent-resource');
 
@@ -547,6 +553,65 @@ const getApplicationModel = function (
 			}
 			const [application] = applications;
 			return application;
+		},
+
+		/**
+		 * @summary Resolve the OS applications operating the devices of an application
+		 * @name resolveHostApplications
+		 * @public
+		 * @function
+		 * @memberof balena.models.application
+		 *
+		 * @description
+		 * This method returns the OS (host) applications whose releases operate
+		 * devices of the application.
+		 *
+		 * @param {String|Number} slugOrUuidOrId - application slug (string), uuid (string) or id (number)
+		 * @param {Object} [options={}] - extra pine options to use
+		 * @fulfil {Object[]} - OS applications
+		 * @returns {Promise}
+		 *
+		 * @example
+		 * balena.models.application.resolveHostApplications('myorganization/myapp').then(function(applications) {
+		 * 	console.log(applications);
+		 * });
+		 */
+		async resolveHostApplications<
+			T extends ODataOptionsWithoutCount<Application['Read']>,
+		>(
+			slugOrUuidOrId: string | number,
+			options?: T,
+		): Promise<OptionsToResponse<Application['Read'], T, undefined>> {
+			const applicationId = await getId(slugOrUuidOrId);
+			return (await pine.get({
+				resource: 'application',
+				options: mergePineOptions(
+					{
+						$filter: {
+							is_host: true,
+							owns__release: {
+								$any: {
+									$alias: 'r',
+									$expr: {
+										r: {
+											should_operate__device: {
+												$any: {
+													$alias: 'd',
+													$expr: {
+														d: { belongs_to__application: applicationId },
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+						$orderby: { slug: 'asc' },
+					},
+					options,
+				),
+			})) as OptionsToResponse<Application['Read'], T, undefined>;
 		},
 
 		/**
@@ -1711,6 +1776,12 @@ const getApplicationModel = function (
 		 * @memberof balena.models.application
 		 */
 		invite: inviteModel,
+
+		/**
+		 * @namespace balena.models.application.profile
+		 * @memberof balena.models.application
+		 */
+		profile: profileModel,
 	};
 
 	return exports;
