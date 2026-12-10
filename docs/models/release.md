@@ -685,6 +685,60 @@ balena.models.release.asset.upload({
 
 * * *
 
+## profile
+<code>balena.models.release.profile</code> : <code>object</code>
+
+**Kind**: static namespace of [<code>release</code>](#balena.models.release)  
+
+* * *
+
+### getAllByRelease
+<code>balena.models.release.profile.getAllByRelease(commitOrIdOrRawVersion, [options])</code> ⇒ <code>Promise</code>
+
+This method returns the profiles the images (services) of a release are
+tagged with, one entry per image and profile.
+
+**Kind**: static method of [<code>profile</code>](#balena.models.release.profile)  
+**Summary**: Get the image profiles of a release  
+**Access**: public  
+**Fulfil**: <code>Object[]</code> - image profiles  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Default</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>commitOrIdOrRawVersion</td><td><code>String</code> | <code>Number</code> | <code>Object</code></td><td></td><td><p>release commit (string) or id (number) or an object with the unique <code>application</code> (number or string) &amp; <code>rawVersion</code> (string) pair of the release</p>
+</td>
+    </tr><tr>
+    <td>[options]</td><td><code>Object</code></td><td><code>{}</code></td><td><p>extra pine options to use</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+**Example**  
+```js
+balena.models.release.profile.getAllByRelease(123).then(function(profiles) {
+	console.log(profiles);
+});
+```
+**Example**  
+```js
+balena.models.release.profile.getAllByRelease('7cf02a69e4d34c9da573914963cf54fd').then(function(profiles) {
+	console.log(profiles);
+});
+```
+**Example**  
+```js
+balena.models.release.profile.getAllByRelease({application: 456, rawVersion: '0.0.0'}).then(function(profiles) {
+	console.log(profiles);
+});
+```
+
+* * *
+
 ## tags
 <code>balena.models.release.tags</code> : <code>object</code>
 

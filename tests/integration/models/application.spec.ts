@@ -406,6 +406,17 @@ describe('Application Model', function () {
 					});
 				});
 
+				describe('balena.models.application.resolveHostApplications()', function () {
+					it('should resolve no OS applications when no device is operated by an OS release', async function () {
+						const hostApps =
+							await balena.models.application.resolveHostApplications(
+								ctx.application.id,
+								{ $select: 'id' },
+							);
+						expect(hostApps).to.deep.equal([]);
+					});
+				});
+
 				parallel('balena.models.application.getAll()', function () {
 					it('should eventually become an array containing the application', async function () {
 						const applications = await balena.models.application.getAll(

@@ -55,6 +55,10 @@ export const isUnauthorizedResponse = (err: Error) =>
 export const isNotFoundResponse = (err: Error) =>
 	isBalenaRequestErrorResponseWithCode(err, 404);
 
+export const isUniqueKeyViolationResponse = (err: Error) =>
+	isBalenaRequestErrorResponseWithCode(err, 409) &&
+	/unique/i.test(err.body ?? err.message);
+
 const passthroughPineOptionKeys = ['$top', '$skip', '$orderby'] as const;
 
 // Merging two sets of pine options sensibly is more complicated than it sounds.

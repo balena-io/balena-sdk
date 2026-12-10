@@ -790,6 +790,41 @@ balena.models.application.rename(123, 'MyRenamedApp');
 
 * * *
 
+## resolveHostApplications
+<code>balena.models.application.resolveHostApplications(slugOrUuidOrId, [options])</code> ⇒ <code>Promise</code>
+
+This method returns the OS (host) applications whose releases operate
+devices of the application.
+
+**Kind**: static method of [<code>application</code>](#balena.models.application)  
+**Summary**: Resolve the OS applications operating the devices of an application  
+**Access**: public  
+**Fulfil**: <code>Object[]</code> - OS applications  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Default</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>slugOrUuidOrId</td><td><code>String</code> | <code>Number</code></td><td></td><td><p>application slug (string), uuid (string) or id (number)</p>
+</td>
+    </tr><tr>
+    <td>[options]</td><td><code>Object</code></td><td><code>{}</code></td><td><p>extra pine options to use</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+**Example**  
+```js
+balena.models.application.resolveHostApplications('myorganization/myapp').then(function(applications) {
+	console.log(applications);
+});
+```
+
+* * *
+
 ## restart
 <code>balena.models.application.restart(slugOrUuidOrId)</code> ⇒ <code>Promise</code>
 
@@ -1840,6 +1875,203 @@ balena.models.application.membership.remove({
 	user: 123,
 	is_member_of__application: 125,
 });
+```
+
+* * *
+
+## profile
+<code>balena.models.application.profile</code> : <code>object</code>
+
+**Kind**: static namespace of [<code>application</code>](#balena.models.application)  
+
+* * *
+
+### activate
+<code>balena.models.application.profile.activate(slugOrUuidOrId, profileName, hostAppSlugOrUuidOrId)</code> ⇒ <code>Promise</code>
+
+This method activates the profile, as provided by the given OS application,
+for the devices of the application operated by it. Devices overriding the
+profile are not affected.
+
+**Kind**: static method of [<code>profile</code>](#balena.models.application.profile)  
+**Summary**: Activate a profile for an application  
+**Access**: public  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>slugOrUuidOrId</td><td><code>String</code> | <code>Number</code></td><td><p>application slug (string), uuid (string) or id (number)</p>
+</td>
+    </tr><tr>
+    <td>profileName</td><td><code>String</code></td><td><p>profile name</p>
+</td>
+    </tr><tr>
+    <td>hostAppSlugOrUuidOrId</td><td><code>String</code> | <code>Number</code></td><td><p>OS application slug (string), uuid (string) or id (number)</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+**Example**  
+```js
+balena.models.application.profile.activate('myorganization/myapp', 'myprofile', 'balena_os/raspberrypi5');
+```
+
+* * *
+
+### deactivate
+<code>balena.models.application.profile.deactivate(slugOrUuidOrId, profileName, hostAppSlugOrUuidOrId)</code> ⇒ <code>Promise</code>
+
+This method deactivates the profile, as provided by the given OS application,
+for the devices of the application operated by it.
+
+**Kind**: static method of [<code>profile</code>](#balena.models.application.profile)  
+**Summary**: Deactivate a profile for an application  
+**Access**: public  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>slugOrUuidOrId</td><td><code>String</code> | <code>Number</code></td><td><p>application slug (string), uuid (string) or id (number)</p>
+</td>
+    </tr><tr>
+    <td>profileName</td><td><code>String</code></td><td><p>profile name</p>
+</td>
+    </tr><tr>
+    <td>hostAppSlugOrUuidOrId</td><td><code>String</code> | <code>Number</code></td><td><p>OS application slug (string), uuid (string) or id (number)</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+**Example**  
+```js
+balena.models.application.profile.deactivate('myorganization/myapp', 'myprofile', 'balena_os/raspberrypi5');
+```
+
+* * *
+
+### getAllByApplication
+<code>balena.models.application.profile.getAllByApplication(slugOrUuidOrId, [options])</code> ⇒ <code>Promise</code>
+
+This method returns the profiles activated for an application, one entry
+per OS application (`on__application`) they are activated on.
+
+**Kind**: static method of [<code>profile</code>](#balena.models.application.profile)  
+**Summary**: Get the profile activations of an application  
+**Access**: public  
+**Fulfil**: <code>Object[]</code> - application profiles  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Default</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>slugOrUuidOrId</td><td><code>String</code> | <code>Number</code></td><td></td><td><p>application slug (string), uuid (string) or id (number)</p>
+</td>
+    </tr><tr>
+    <td>[options]</td><td><code>Object</code></td><td><code>{}</code></td><td><p>extra pine options to use</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+**Example**  
+```js
+balena.models.application.profile.getAllByApplication('myorganization/myapp').then(function(profiles) {
+	console.log(profiles);
+});
+```
+**Example**  
+```js
+balena.models.application.profile.getAllByApplication(123).then(function(profiles) {
+	console.log(profiles);
+});
+```
+
+* * *
+
+### getCatalog
+<code>balena.models.application.profile.getCatalog(slugOrUuidOrId, [options])</code> ⇒ <code>Promise</code>
+
+This method returns the profiles provided by the releases of an application,
+eg an OS application like `balena_os/raspberrypi5`.
+The earliest successful release providing each profile can be retrieved by
+explicitly selecting or expanding `available_since__release`.
+
+**Kind**: static method of [<code>profile</code>](#balena.models.application.profile)  
+**Summary**: Get the profile catalog of an application  
+**Access**: public  
+**Fulfil**: <code>Object[]</code> - application profile catalog entries  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Default</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>slugOrUuidOrId</td><td><code>String</code> | <code>Number</code></td><td></td><td><p>application slug (string), uuid (string) or id (number)</p>
+</td>
+    </tr><tr>
+    <td>[options]</td><td><code>Object</code></td><td><code>{}</code></td><td><p>extra pine options to use</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+**Example**  
+```js
+balena.models.application.profile.getCatalog('balena_os/raspberrypi5').then(function(entries) {
+	console.log(entries);
+});
+```
+**Example**  
+```js
+balena.models.application.profile.getCatalog('balena_os/raspberrypi5', {
+	$select: ['catalogs__profile_name', 'description'],
+	$expand: { available_since__release: { $select: 'raw_version' } },
+}).then(function(entries) {
+	console.log(entries);
+});
+```
+
+* * *
+
+### setCatalogDescription
+<code>balena.models.application.profile.setCatalogDescription(slugOrUuidOrId, profileName, description)</code> ⇒ <code>Promise</code>
+
+**Kind**: static method of [<code>profile</code>](#balena.models.application.profile)  
+**Summary**: Set the description of a profile in the catalog of an application  
+**Access**: public  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>slugOrUuidOrId</td><td><code>String</code> | <code>Number</code></td><td><p>application slug (string), uuid (string) or id (number)</p>
+</td>
+    </tr><tr>
+    <td>profileName</td><td><code>String</code></td><td><p>profile name</p>
+</td>
+    </tr><tr>
+    <td>description</td><td><code>String</code> | <code>null</code></td><td><p>profile description</p>
+</td>
+    </tr>  </tbody>
+</table>
+
+**Example**  
+```js
+balena.models.application.profile.setCatalogDescription('myorganization/myosapp', 'myprofile', 'My profile');
 ```
 
 * * *

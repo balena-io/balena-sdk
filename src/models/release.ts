@@ -65,6 +65,12 @@ const getReleaseModel = function (
 			(...args: Parameters<typeof get>) => get(...args),
 		);
 
+	/* eslint-disable @typescript-eslint/no-require-imports */
+	const profileModel = (
+		require('./release-profile') as typeof import('./release-profile')
+	).default(deps, (...args: Parameters<typeof get>) => get(...args));
+	/* eslint-enable @typescript-eslint/no-require-imports */
+
 	const tagsModel = buildDependentResource(
 		{ pine },
 		{
@@ -935,6 +941,12 @@ const getReleaseModel = function (
 		remove: assetsModel.remove,
 	};
 
+	/**
+	 * @namespace balena.models.release.profile
+	 * @memberof balena.models.release
+	 */
+	const profile = profileModel;
+
 	return {
 		get,
 		getAllByApplication,
@@ -947,6 +959,7 @@ const getReleaseModel = function (
 		setKnownIssueList,
 		tags,
 		asset,
+		profile,
 	};
 };
 
