@@ -22,6 +22,29 @@ export const getInitialOrganization = async () => {
 	throw new Error('Organization can only be filtered with user api key');
 };
 
+export const getCurrentServiceAgreementProps = async (): Promise<
+	| {
+			accepted_current__service_agreement: number;
+	  }
+	| undefined
+> => {
+	const [currentServiceAgreement] = await balena.pine.get({
+		resource: 'service_agreement',
+		options: {
+			$top: 1,
+			$select: 'id',
+			$filter: {
+				was_published_on__date: { $le: { $now: {} } },
+			},
+			$orderby: { was_published_on__date: 'desc' },
+		},
+	});
+	if (currentServiceAgreement == null) {
+		return;
+	}
+	return { accepted_current__service_agreement: currentServiceAgreement.id };
+};
+
 export const getFieldLabel = (field: string | { [key: string]: string }) =>
 	typeof field === 'string'
 		? field

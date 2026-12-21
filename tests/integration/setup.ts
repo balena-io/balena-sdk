@@ -2,7 +2,10 @@ import { optionalVar, requiredVar } from '@balena/env-parsing';
 import { expect } from 'chai';
 import memoizee from 'memoizee';
 import type * as BalenaSdk from '../../';
-import { getInitialOrganization } from './utils';
+import {
+	getCurrentServiceAgreementProps,
+	getInitialOrganization,
+} from './utils';
 
 export const IS_BROWSER = typeof window !== 'undefined' && window !== null;
 const CURRENT_ENVIRONMENT = IS_BROWSER ? 'browser' : 'node';
@@ -330,6 +333,7 @@ export function givenAnOrganization(beforeFn: Mocha.HookFunction) {
 
 		const organization = await balena.models.organization.create({
 			name: TEST_ORGANIZATION_NAME,
+			...(await getCurrentServiceAgreementProps()),
 		});
 		this.organization = organization;
 		orgId = organization.id;
