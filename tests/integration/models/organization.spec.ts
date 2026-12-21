@@ -8,6 +8,7 @@ import {
 	organizationRetrievalFields,
 } from '../setup';
 import { expectError, timeSuite } from '../../util';
+import { getCurrentServiceAgreementProps } from '../utils';
 
 describe('Organization model', function () {
 	timeSuite(before);
@@ -82,6 +83,7 @@ describe('Organization model', function () {
 				ctx.testOrg1Name = `${TEST_ORGANIZATION_NAME}_${Date.now()}`;
 				const org = await balena.models.organization.create({
 					name: ctx.testOrg1Name,
+					...(await getCurrentServiceAgreementProps()),
 				});
 				expect(org).to.have.property('name', ctx.testOrg1Name);
 				expect(org).to.have.property('handle').that.is.a('string');
@@ -92,6 +94,7 @@ describe('Organization model', function () {
 			it('should be able to create a new organization with the same name', async function () {
 				const org = await balena.models.organization.create({
 					name: ctx.testOrg1Name,
+					...(await getCurrentServiceAgreementProps()),
 				});
 				expect(org).to.have.property('name', ctx.testOrg1Name);
 				expect(org)
@@ -104,6 +107,7 @@ describe('Organization model', function () {
 			it.skip('should be able to create an organization with a logo', async function () {
 				const org = await balena.models.organization.create({
 					name: `${TEST_ORGANIZATION_NAME} with logo`,
+					...(await getCurrentServiceAgreementProps()),
 					logo_image: new File(
 						[Buffer.from('this is a test\n')],
 						'orglogo.png',
