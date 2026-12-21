@@ -1,4 +1,19 @@
 - commits:
+    - subject: "tests/organization: Accept the current service agreement during org
+        creation"
+      hash: 72642d3edb517dca9e9ab8156685d5f9e84b2af4
+      body: ""
+      footer:
+        Change-type: patch
+        change-type: patch
+        See: https://balena.fibery.io/Work/Project/2931
+        see: https://balena.fibery.io/Work/Project/2931
+      author: Thodoris Greasidis
+      nested: []
+  version: 23.4.1
+  title: ""
+  date: 2026-12-21T21:37:32.661Z
+- commits:
     - subject: Add OS profile models
       hash: e07b6c102bddb6341567f5c6b2280b9466c2544e
       body: ""
