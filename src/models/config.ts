@@ -23,7 +23,7 @@ export type { DeviceTypeJson };
 export interface Config {
 	deployment: string | null;
 	deviceUrlsBase: string;
-	adminUrl: string;
+	adminUrl?: string;
 	gitServerUrl: string;
 	ga?: GaConfig;
 	mixpanelToken?: string;
