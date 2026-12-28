@@ -226,9 +226,7 @@ describe('Billing Model', function () {
 				const accountInfo = await balena.models.billing.getAccount(
 					this.initialOrg.id,
 				);
-				hasActiveBillingAccount =
-					(accountInfo != null ? accountInfo.account_state : undefined) ===
-					'active';
+				hasActiveBillingAccount = accountInfo?.account_state === 'active';
 			} catch {
 				// noop
 			}
