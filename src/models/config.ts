@@ -23,6 +23,7 @@ export type { DeviceTypeJson };
 export interface Config {
 	deployment: string | null;
 	deviceUrlsBase: string;
+	/** @deprecated This will be removed in a future major release. */
 	adminUrl?: string;
 	gitServerUrl: string;
 	ga?: GaConfig;
