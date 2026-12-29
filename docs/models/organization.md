@@ -9,6 +9,8 @@
 <code>balena.models.organization.create(options)</code> ⇒ <code>Promise</code>
 
 This method creates a new organization with the current user as an administrator.
+When the backend has service_agreements defined, providing the accepted_current__service_agreement property
+is required, and organization creation requires using a user session token.
 
 **Kind**: static method of [<code>organization</code>](#balena.models.organization)  
 **Summary**: Creates a new organization  
